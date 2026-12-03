@@ -20,6 +20,12 @@ pub fn main(init: std.process.Init) !void {
         answer = answer * id_as_int;
     }
     std.debug.print("{d}\n", .{answer});
+    answer = 1;
+    for (id_counts.keys()[id_counts.keys().len - 3 .. id_counts.keys().len]) |id| {
+        const id_as_int = try std.fmt.parseInt(u32, id, 10);
+        answer = answer * id_as_int;
+    }
+    std.debug.print("{d}\n", .{answer});
 }
 
 fn countIds_and_sort(gpa: std.mem.Allocator, lines: []const []const u8) !std.StringArrayHashMapUnmanaged(u32) {
