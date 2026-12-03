@@ -32,3 +32,8 @@ pub fn read_file_to_slice(gpa: std.mem.Allocator, io: std.Io, filename: []const 
     }
     return .{ .arena = arena, .items = lines.items };
 }
+
+pub fn read_file_to_string(gpa: std.mem.Allocator, io: std.Io, filename: []const u8) ![]const u8 {
+    const content = try std.Io.Dir.cwd().readFileAlloc(io, filename, gpa, .unlimited);
+    return content;
+}

@@ -9,8 +9,8 @@ build:
 release:
     zig build -Doptimize=ReleaseFast
 
-run *args:
-    zig build run -- {{args}}
+run day *args:
+    zig build {{day}} -- {{args}}
 
 test:
     zig build test

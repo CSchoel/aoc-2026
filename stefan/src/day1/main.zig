@@ -1,5 +1,4 @@
 const std = @import("std");
-const Io = std.Io;
 
 const shared = @import("shared");
 
@@ -9,7 +8,7 @@ pub fn main(init: std.process.Init) !void {
 
     const gpa = debug_allocator.allocator();
 
-    const lines = try shared.read_file_to_slice(gpa, init.io, "input1a.txt");
+    const lines = try shared.read_file_to_slice(gpa, init.io, "input1.txt");
     defer lines.deinit();
 
     var id_counts = try countIds_and_sort(gpa, lines.items);
