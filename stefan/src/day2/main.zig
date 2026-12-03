@@ -20,11 +20,20 @@ pub fn main(init: std.process.Init) !void {
     const file_content = try shared.read_file_to_string(gpa, init.io, "input2.txt");
     const file_content_clear = std.mem.trim(u8, file_content, &std.ascii.whitespace);
     defer gpa.free(file_content);
+    try print_steps(file_content_clear);
 
+    const sorted = try gpa.dupe(u8, file_content_clear);
+    defer gpa.free(sorted);
+
+    std.mem.sortUnstable(u8, sorted, {}, less_than);
+
+    try print_steps(sorted);
+}
+
+fn print_steps(sequence: []const u8) !void {
     var currentPos = waypoint.r;
-
     var steps: u32 = 0;
-    for (file_content_clear) |char| {
+    for (sequence) |char| {
         const targetPos = std.meta.stringToEnum(waypoint, &.{char}) orelse return error.UnknownLetter;
 
         const a = @backingInt(currentPos);
@@ -46,4 +55,18 @@ pub fn main(init: std.process.Init) !void {
         currentPos = targetPos;
     }
     std.debug.print("{d}\n", .{steps});
+}
+
+fn rank_table(comptime order: []const u8) [256]u8 {
+    var table: [256]u8 = @splat(255);
+    for (order, 0..) |c, i| {
+        table[c] = @intCast(i);
+    }
+    return table;
+}
+
+const rank = rank_table("rvbgyo");
+
+fn less_than(_: void, a: u8, b: u8) bool {
+    return rank[a] < rank[b];
 }
